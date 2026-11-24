@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TAMVİ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font-family:Arial}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333}
+.logo{font-size:32px;font-weight:bold;color:#ed1c2e}
+button{background:#ed1c2e;color:white;border:0;padding:13px 22px;border-radius:7px;font-weight:bold}
+main{text-align:center;padding:65px 7%}
+h1{font-size:42px}
+h1 span{color:#ed1c2e}
+p{color:#bbb}
+.categories{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:35px 0}
+.categories span{background:#292929;padding:12px 18px;border-radius:20px}
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;text-align:left}
+.video{background:#202020;border-radius:12px;overflow:hidden}
+.thumb{height:150px;background:linear-gradient(135deg,#7c101c,#171717);display:grid;place-items:center;font-size:45px}
+.video h3,.video p{padding:0 15px}
+footer{text-align:center;padding:30px;color:#777}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">TAMVİ</div>
+<button onclick="alert('Qeydiyyat hazırlanır')">Daxil ol</button>
+</header>
+<main>
+<h1>Videoların yeni ünvanı <span>TAMVİ</span></h1>
+<p>İzlə, paylaş, yarat. Dünyanı videolarla birləşdir.</p>
+<button onclick="document.getElementById('videos').scrollIntoView()">Videolara bax</button>
+<div class="categories">
+<span>Hamısı</span><span>Musiqi</span><span>Təhsil</span>
+<span>İdman</span><span>Əyləncə</span><span>Texnologiya</span>
+</div>
+<h2>Seçilmiş videolar</h2>
+<div class="videos" id="videos">
+<div class="video"><div class="thumb">▶</div><h3>İlk TAMVİ videosu</h3><p>Video bölməsi</p></div>
+<div class="video"><div class="thumb">▶</div><h3>Musiqi dünyası</h3><p>Musiqi bölməsi</p></div>
+<div class="video"><div class="thumb">▶</div><h3>Öyrən və inkişaf et</h3><p>Təhsil bölməsi</p></div>
+</div>
+</main>
+<footer>© 2026 TAMVİ. Bütün hüquqlar qorunur.</footer>
+</body>
+</html>
+
