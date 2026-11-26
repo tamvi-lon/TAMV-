@@ -287,6 +287,73 @@ videoInput.addEventListener("change", function () {
   status.textContent = "Video seçildi: " + file.name;
 });
 </script>
-</body>
+<section id="tamvi-upload-box">
+  <h2>🎬 TAMVİ-də video paylaş</h2>
+
+  <input type="text" id="tamvi-title"
+    placeholder="Videonun başlığını yazın">
+
+  <input type="file" id="tamvi-video" accept="video/*">
+
+  <button onclick="tamviShare()">Videonu paylaş</button>
+
+  <p id="tamvi-status">Video seçilməyib.</p>
+
+  <video id="tamvi-preview" controls
+    style="display:none;width:100%;"></video>
+</section>
+
+<style>
+#tamvi-upload-box {
+  background:#151515;
+  color:white;
+  border:1px solid #e00000;
+  border-radius:14px;
+  padding:20px;
+  margin:20px 0;
+  text-align:center;
+}
+#tamvi-upload-box h2 {color:#ff2020;}
+#tamvi-title {
+  width:95%;
+  padding:12px;
+  margin:12px 0;
+}
+#tamvi-upload-box button {
+  background:#e00000;
+  color:white;
+  padding:12px 22px;
+  border:0;
+  border-radius:8px;
+}
+</style>
+
+<script>
+const tamviInput = document.getElementById("tamvi-video");
+const tamviPreview = document.getElementById("tamvi-preview");
+const tamviStatus = document.getElementById("tamvi-status");
+
+tamviInput.addEventListener("change", function() {
+  const file = this.files[0];
+  if (!file) return;
+
+  tamviPreview.src = URL.createObjectURL(file);
+  tamviPreview.style.display = "block";
+  tamviStatus.textContent = "Video seçildi: " + file.name;
+});
+
+function tamviShare() {
+  const title = document.getElementById("tamvi-title").value;
+  const file = tamviInput.files[0];
+
+  if (!title || !file) {
+    tamviStatus.textContent = "Başlıq və video seçin.";
+    return;
+  }
+
+  tamviStatus.textContent =
+    "Video hazırdır: " + title + ". Yayımlamaq üçün server bağlantısı lazımdır.";
+}
+</script></body>
 </html>
 
