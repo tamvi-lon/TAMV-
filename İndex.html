@@ -354,6 +354,27 @@ function tamviShare() {
   tamviStatus.textContent =
     "Video hazırdır: " + title + ". Yayımlamaq üçün server bağlantısı lazımdır.";
 }
-</script></body>
+</script>
+<!-- TAMVI CHAT -->
+<section id="tamvi-chat" style="background:#111;color:white;padding:20px;border-radius:15px;margin:15px 0;font-family:Arial">
+  <h2 style="color:#ff2020">TAMVİ CHAT</h2>
+  <p>Mesajlaşma dünyasına xoş gəlmisən!</p>
+  <div id="tamvi-messages" style="background:#222;padding:15px;border-radius:10px;min-height:100px">
+    <p>❤️ TAMVİ CHAT hazırdır!</p>
+  </div>
+  <input id="tamvi-message" placeholder="Mesajını yaz..." style="width:70%;padding:12px;border-radius:8px">
+  <button onclick="tamviSend()" style="background:#e60000;color:white;padding:12px;border:0;border-radius:8px">Göndər</button>
+</section>
+<script>
+function tamviSend(){
+  const input=document.getElementById('tamvi-message');
+  if(!input.value.trim()) return;
+  const msg=document.createElement('p');
+  msg.textContent=input.value;
+  document.getElementById('tamvi-messages').appendChild(msg);
+  input.value='';
+}
+</script>
+</body>
 </html>
 
