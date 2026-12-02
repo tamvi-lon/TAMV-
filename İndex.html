@@ -4,39 +4,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TAMVİ</title>
+<title>TAMVİ — Dünya Bizimdir</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101010;color:white;font-family:Arial}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333}
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #333}
 .logo{font-size:32px;font-weight:bold;color:#ed1c2e}
-button{background:#ed1c2e;color:white;border:0;padding:13px 22px;border-radius:7px;font-weight:bold}
-main{text-align:center;padding:65px 7%}
-h1{font-size:42px}
+button{background:#ed1c2e;color:white;border:0;padding:13px 22px;border-radius:7px;font-weight:bold;cursor:pointer}
+main{text-align:center;padding:55px 7%}
+h1{font-size:clamp(30px,5vw,46px)}
 h1 span{color:#ed1c2e}
 p{color:#bbb}
-.categories{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:35px 0}
+.categories{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:30px 0}
 .categories span{background:#292929;padding:12px 18px;border-radius:20px}
 .videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;text-align:left}
-.video{background:#202020;border-radius:12px;overflow:hidden}
+.video{background:#202020;border-radius:12px;overflow:hidden;padding-bottom:12px}
 .thumb{height:150px;background:linear-gradient(135deg,#7c101c,#171717);display:grid;place-items:center;font-size:45px}
 .video h3,.video p{padding:0 15px}
+section{background:#151515;border:1px solid #e00000;border-radius:14px;padding:20px;margin:25px auto;max-width:800px}
+section h2{color:#ff2020}
+input{padding:12px;border-radius:8px;border:1px solid #555;margin:8px 0;max-width:100%}
+#tamvi-title{width:100%}
+#tamvi-preview{display:none;width:100%;margin-top:15px}
+#tamvi-messages{background:#222;padding:12px;border-radius:10px;min-height:80px;text-align:left}
 footer{text-align:center;padding:30px;color:#777}
 </style>
 </head>
 <body>
+
 <header>
 <div class="logo">TAMVİ</div>
 <button onclick="alert('Qeydiyyat hazırlanır')">Daxil ol</button>
 </header>
+
 <main>
 <h1>Videoların yeni ünvanı <span>TAMVİ</span></h1>
 <p>İzlə, paylaş, yarat. Dünyanı videolarla birləşdir.</p>
-<button onclick="document.getElementById('videos').scrollIntoView()">Videolara bax</button>
+<button onclick="document.getElementById('videos').scrollIntoView({behavior:'smooth'})">Videolara bax</button>
+
 <div class="categories">
 <span>Hamısı</span><span>Musiqi</span><span>Təhsil</span>
 <span>İdman</span><span>Əyləncə</span><span>Texnologiya</span>
 </div>
+
 <h2>Seçilmiş videolar</h2>
 <div class="videos" id="videos">
 <div class="video"><div class="thumb">▶</div><h3>İlk TAMVİ videosu</h3><p>Video bölməsi</p></div>
@@ -44,337 +54,64 @@ footer{text-align:center;padding:30px;color:#777}
 <div class="video"><div class="thumb">▶</div><h3>Öyrən və inkişaf et</h3><p>Təhsil bölməsi</p></div>
 </div>
 </main>
+
+<section id="tamvi-upload-box">
+<h2>🎬 TAMVİ-də video paylaş</h2>
+<input type="text" id="tamvi-title" placeholder="Videonun başlığını yazın">
+<br>
+<input type="file" id="tamvi-video" accept="video/*">
+<video id="tamvi-preview" controls playsinline></video>
+<p id="tamvi-status">Hələ video seçilməyib.</p>
+<button id="tamvi-share">Videonu paylaş</button>
+</section>
+
+<section id="tamvi-chat">
+<h2>TAMVİ CHAT</h2>
+<p>Mesajlaşma dünyasına xoş gəlmisən!</p>
+<div id="tamvi-messages">❤️ TAMVİ CHAT hazırdır!</div>
+<input id="tamvi-message" placeholder="Mesajını yaz...">
+<button id="tamvi-send">Göndər</button>
+</section>
+
 <footer>© 2026 TAMVİ. Bütün hüquqlar qorunur.</footer>
 
-<section id="tamvi-upload-box">
-  <h2>🎬 TAMVİ-də video paylaş</h2>
-
-  <input
-    type="text"
-    id="tamvi-title"
-    placeholder="Videonun başlığını yazın"
-  >
-
-  <label for="tamvi-video" class="tamvi-upload-button">
-    📹 Video seç
-  </label>
-
-  <input
-    type="file"
-    id="tamvi-video"
-    accept="video/*"
-    hidden
-  >
-
-  <video
-    id="tamvi-preview"
-    controls
-    playsinline
-    style="display:none; width:100%; margin-top:15px;"
-  ></video>
-
-  <p id="tamvi-status">Hələ video seçilməyib.</p>
-</section>
-
-<style>
-#tamvi-upload-box {
-  background: #151515;
-  color: white;
-  border: 1px solid #e00000;
-  border-radius: 14px;
-  padding: 20px;
-  margin: 20px 0;
-  text-align: center;
-}
-
-#tamvi-upload-box h2 {
-  color: #ff2020;
-}
-
-#tamvi-title {
-  box-sizing: border-box;
-  width: 100%;
-  padding: 12px;
-  margin: 12px 0;
-  border-radius: 8px;
-  border: 1px solid #555;
-}
-
-.tamvi-upload-button {
-  display: inline-block;
-  background: #e00000;
-  color: white;
-  padding: 12px 22px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-</style>
-
 <script>
 const videoInput = document.getElementById("tamvi-video");
 const preview = document.getElementById("tamvi-preview");
-const status = document.getElementById("tamvi-status");
+const statusText = document.getElementById("tamvi-status");
 
-videoInput.addEventListener("change", function () {
+videoInput.addEventListener("change", function(){
   const file = this.files[0];
-
-  if (!file) return;
-
+  if(!file) return;
   preview.src = URL.createObjectURL(file);
   preview.style.display = "block";
-  status.textContent = "Video seçildi: " + file.name;
-});
-</script>
-
-
-<section id="tamvi-upload-box">
-  <h2>🎬 TAMVİ-də video paylaş</h2>
-
-  <input
-    type="text"
-    id="tamvi-title"
-    placeholder="Videonun başlığını yazın"
-  >
-
-  <label for="tamvi-video" class="tamvi-upload-button">
-    📹 Video seç
-  </label>
-
-  <input
-    type="file"
-    id="tamvi-video"
-    accept="video/*"
-    hidden
-  >
-
-  <video
-    id="tamvi-preview"
-    controls
-    playsinline
-    style="display:none; width:100%; margin-top:15px;"
-  ></video>
-
-  <p id="tamvi-status">Hələ video seçilməyib.</p>
-</section>
-
-<style>
-#tamvi-upload-box {
-  background: #151515;
-  color: white;
-  border: 1px solid #e00000;
-  border-radius: 14px;
-  padding: 20px;
-  margin: 20px 0;
-  text-align: center;
-}
-
-#tamvi-upload-box h2 {
-  color: #ff2020;
-}
-
-#tamvi-title {
-  box-sizing: border-box;
-  width: 100%;
-  padding: 12px;
-  margin: 12px 0;
-  border-radius: 8px;
-  border: 1px solid #555;
-}
-
-.tamvi-upload-button {
-  display: inline-block;
-  background: #e00000;
-  color: white;
-  padding: 12px 22px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-</style>
-
-<script>
-const videoInput = document.getElementById("tamvi-video");
-const preview = document.getElementById("tamvi-preview");
-const status = document.getElementById("tamvi-status");
-
-videoInput.addEventListener("change", function () {
-  const file = this.files[0];
-
-  if (!file) return;
-
-  preview.src = URL.createObjectURL(file);
-  preview.style.display = "block";
-  status.textContent = "Video seçildi: " + file.name;
-});
-</script>
-
-
-<section id="tamvi-upload-box">
-  <h2>🎬 TAMVİ-də video paylaş</h2>
-
-  <input
-    type="text"
-    id="tamvi-title"
-    placeholder="Videonun başlığını yazın"
-  >
-
-  <label for="tamvi-video" class="tamvi-upload-button">
-    📹 Video seç
-  </label>
-
-  <input
-    type="file"
-    id="tamvi-video"
-    accept="video/*"
-    hidden
-  >
-
-  <video
-    id="tamvi-preview"
-    controls
-    playsinline
-    style="display:none; width:100%; margin-top:15px;"
-  ></video>
-
-  <p id="tamvi-status">Hələ video seçilməyib.</p>
-</section>
-
-<style>
-#tamvi-upload-box {
-  background: #151515;
-  color: white;
-  border: 1px solid #e00000;
-  border-radius: 14px;
-  padding: 20px;
-  margin: 20px 0;
-  text-align: center;
-}
-
-#tamvi-upload-box h2 {
-  color: #ff2020;
-}
-
-#tamvi-title {
-  box-sizing: border-box;
-  width: 100%;
-  padding: 12px;
-  margin: 12px 0;
-  border-radius: 8px;
-  border: 1px solid #555;
-}
-
-.tamvi-upload-button {
-  display: inline-block;
-  background: #e00000;
-  color: white;
-  padding: 12px 22px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-</style>
-
-<script>
-const videoInput = document.getElementById("tamvi-video");
-const preview = document.getElementById("tamvi-preview");
-const status = document.getElementById("tamvi-status");
-
-videoInput.addEventListener("change", function () {
-  const file = this.files[0];
-
-  if (!file) return;
-
-  preview.src = URL.createObjectURL(file);
-  preview.style.display = "block";
-  status.textContent = "Video seçildi: " + file.name;
-});
-</script>
-<section id="tamvi-upload-box">
-  <h2>🎬 TAMVİ-də video paylaş</h2>
-
-  <input type="text" id="tamvi-title"
-    placeholder="Videonun başlığını yazın">
-
-  <input type="file" id="tamvi-video" accept="video/*">
-
-  <button onclick="tamviShare()">Videonu paylaş</button>
-
-  <p id="tamvi-status">Video seçilməyib.</p>
-
-  <video id="tamvi-preview" controls
-    style="display:none;width:100%;"></video>
-</section>
-
-<style>
-#tamvi-upload-box {
-  background:#151515;
-  color:white;
-  border:1px solid #e00000;
-  border-radius:14px;
-  padding:20px;
-  margin:20px 0;
-  text-align:center;
-}
-#tamvi-upload-box h2 {color:#ff2020;}
-#tamvi-title {
-  width:95%;
-  padding:12px;
-  margin:12px 0;
-}
-#tamvi-upload-box button {
-  background:#e00000;
-  color:white;
-  padding:12px 22px;
-  border:0;
-  border-radius:8px;
-}
-</style>
-
-<script>
-const tamviInput = document.getElementById("tamvi-video");
-const tamviPreview = document.getElementById("tamvi-preview");
-const tamviStatus = document.getElementById("tamvi-status");
-
-tamviInput.addEventListener("change", function() {
-  const file = this.files[0];
-  if (!file) return;
-
-  tamviPreview.src = URL.createObjectURL(file);
-  tamviPreview.style.display = "block";
-  tamviStatus.textContent = "Video seçildi: " + file.name;
+  statusText.textContent = "Video seçildi: " + file.name;
 });
 
-function tamviShare() {
-  const title = document.getElementById("tamvi-title").value;
-  const file = tamviInput.files[0];
+document.getElementById("tamvi-share").addEventListener("click", function(){
+  const title = document.getElementById("tamvi-title").value.trim();
+  const file = videoInput.files[0];
 
-  if (!title || !file) {
-    tamviStatus.textContent = "Başlıq və video seçin.";
+  if(!title || !file){
+    statusText.textContent = "Başlıq və video seçin.";
     return;
   }
 
-  tamviStatus.textContent =
-    "Video hazırdır: " + title + ". Yayımlamaq üçün server bağlantısı lazımdır.";
-}
+  statusText.textContent = "Video hazırdır: " + title +
+    ". Daimi yayımlamaq üçün server bağlantısı lazımdır.";
+});
+
+document.getElementById("tamvi-send").addEventListener("click", function(){
+  const input = document.getElementById("tamvi-message");
+  const value = input.value.trim();
+  if(!value) return;
+
+  const message = document.createElement("p");
+  message.textContent = value;
+  document.getElementById("tamvi-messages").appendChild(message);
+  input.value = "";
+});
 </script>
-<!-- TAMVI CHAT -->
-<section id="tamvi-chat" style="background:#111;color:white;padding:20px;border-radius:15px;margin:15px 0;font-family:Arial">
-  <h2 style="color:#ff2020">TAMVİ CHAT</h2>
-  <p>Mesajlaşma dünyasına xoş gəlmisən!</p>
-  <div id="tamvi-messages" style="background:#222;padding:15px;border-radius:10px;min-height:100px">
-    <p>❤️ TAMVİ CHAT hazırdır!</p>
-  </div>
-  <input id="tamvi-message" placeholder="Mesajını yaz..." style="width:70%;padding:12px;border-radius:8px">
-  <button onclick="tamviSend()" style="background:#e60000;color:white;padding:12px;border:0;border-radius:8px">Göndər</button>
-</section>
-<script>
-function tamviSend(){
-  const input=document.getElementById('tamvi-message');
-  if(!input.value.trim()) return;
-  const msg=document.createElement('p');
-  msg.textContent=input.value;
-  document.getElementById('tamvi-messages').appendChild(msg);
-  input.value='';
-}
-</script>
+
 </body>
 </html>
-
